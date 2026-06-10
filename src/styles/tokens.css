@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════════
+   LUX BEAUTY BY KAILEY — Design Tokens
+   ───────────────────────────────────────────────────────────────
+   WHAT IS THIS FILE?
+   This is the "single source of truth" for every visual decision
+   on the website. Every color, font, and spacing value you see
+   anywhere on the site comes from this file.
+
+   WHY DOES THIS MATTER FOR YOU?
+   If you want to change the cream background color, you change it
+   ONCE here and it updates everywhere instantly. You never have to
+   hunt through hundreds of lines of code.
+
+   HOW TO USE IT:
+   Find the value you want to change, update the hex code or number,
+   save the file, and refresh your browser. Done.
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+
+  /* ── BACKGROUND COLORS ────────────────────────────────────────
+     These are the warm neutral tones that make the site feel
+     like a luxury brand instead of a clinical white salon site.
+     Never use pure white (#FFFFFF) — always use these instead. */
+
+  --bg-primary:    #F2EBE0;   /* Coconut cream — main page background */
+  --bg-secondary:  #EDE4D8;   /* Warm linen — hero, services sections */
+  --bg-tertiary:   #E5DBCC;   /* Sand — wellness, subtle alternating */
+  --bg-dark:       #241508;   /* Deep espresso — dark sections, footer */
+  --bg-card:       #EDE4D8;   /* Card backgrounds */
+
+  /* ── TEXT COLORS ──────────────────────────────────────────────
+     Text always needs enough contrast to be readable.
+     WCAG AA accessibility requires at least 4.5:1 contrast ratio. */
+
+  --text-primary:  #241508;   /* Near-black brown — headlines, main text */
+  --text-body:     #5C4838;   /* Warm dark brown — paragraph text */
+  --text-muted:    #8C7A68;   /* Soft taupe — labels, captions, eyebrows */
+  --text-light:    #F2EBE0;   /* Cream — text on dark espresso backgrounds */
+
+  /* ── ACCENT COLORS ────────────────────────────────────────────
+     The golden accent is used sparingly — icons, stars, the line
+     before the eyebrow text. It suggests luxury without being loud. */
+
+  --accent:        #A8824A;   /* Warm gold — icons, stars, accent lines */
+  --accent-light:  #C4A472;   /* Lighter gold — hover states */
+  --accent-hover:  #6B3E1C;   /* Deep brown — button hover */
+
+  /* ── BORDER & DIVIDER ─────────────────────────────────────────
+     Semi-transparent so it works on any warm neutral background. */
+
+  --border:        rgba(140, 122, 104, 0.22);
+  --border-strong: rgba(140, 122, 104, 0.45);
+
+  /* ── TYPOGRAPHY ───────────────────────────────────────────────
+     Two fonts tell the brand story together:
+     Cormorant = editorial, luxury, feminine, heritage
+     Jost      = modern, clean, legible, minimal
+
+     The pairing creates the "Hailey Bieber × island luxury" feel. */
+
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Jost', system-ui, -apple-system, sans-serif;
+
+  /* ── TYPE SCALE ───────────────────────────────────────────────
+     clamp(MIN, FLUID, MAX) means:
+     - Never smaller than MIN
+     - Scales fluidly with screen width
+     - Never larger than MAX
+     This is how text resizes beautifully from phone to desktop. */
+
+  --text-hero:     clamp(3rem, 6.5vw, 5.6rem);
+  --text-heading:  clamp(1.9rem, 3.2vw, 2.8rem);
+  --text-subhead:  clamp(1.1rem, 1.8vw, 1.5rem);
+  --text-body:     0.9rem;
+  --text-small:    0.8rem;
+  --text-label:    0.62rem;
+  --text-eyebrow:  0.6rem;
+
+  /* ── SPACING ──────────────────────────────────────────────────
+     Luxury is communicated through generous white space.
+     These values control the breathing room throughout the site. */
+
+  --section-pad:   110px;     /* Top/bottom padding on major sections */
+  --gutter:        64px;      /* Left/right page margin */
+  --nav-height:    70px;      /* Height of the navigation bar */
+
+  /* ── MOTION & ANIMATION ───────────────────────────────────────
+     Premium animations are SUBTLE and SLOW.
+     Fast, bouncy animations feel cheap. Slow, smooth ones feel luxury. */
+
+  --ease-smooth:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out:      cubic-bezier(0.0,  0.0,  0.2,  1.0);
+  --t-micro:       0.18s ease;          /* Instant hover feedback */
+  --t-base:        0.38s var(--ease-smooth); /* Standard transitions */
+  --t-reveal:      0.75s var(--ease-out);    /* Scroll reveal entries */
+  --t-image:       0.9s  var(--ease-smooth); /* Image hover scale */
+
+}
+
+/* ── FORCE LIGHT MODE ─────────────────────────────────────────────
+   This tells the browser to ALWAYS show the light version of the site,
+   even if a visitor's phone or computer is set to dark mode.
+   Why? Because our warm cream palette is the brand — we can't let
+   the browser randomly invert it to dark grey. */
+html {
+  color-scheme: light only;
+}

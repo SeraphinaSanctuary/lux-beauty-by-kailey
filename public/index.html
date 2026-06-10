@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<!--
+═══════════════════════════════════════════════════════════════════
+  LUX BEAUTY BY KAILEY — Main Website
+  ─────────────────────────────────────────────────────────────────
+  FILE STRUCTURE EXPLAINED:
+  This is the "index.html" file — the main page of the website.
+  Every browser knows to look for this file first.
+
+  HOW HTML WORKS:
+  HTML is made of "tags" — words in angle brackets like <div> </div>
+  Tags come in pairs: an opening tag <section> and closing tag </section>
+  Everything between them is "inside" that element.
+
+  FINDING THINGS:
+  Press Ctrl+F (Windows) or Cmd+F (Mac) to search this file.
+  Every major section has a comment like: <!-- ═══ SECTION NAME ═══ -->
+═══════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<!--
+  lang="en" tells screen readers and search engines this page is in English.
+  This is important for accessibility and SEO.
+-->
+
+<head>
+<!--
+  The <head> section contains information ABOUT the page — not visible
+  content, but instructions for the browser and search engines.
+-->
+
+  <!-- ── CHARACTER ENCODING ────────────────────────────────
+       Tells the browser to use the full international character set.
+       Required for special characters like ʻokina (ʻ) in Oʻahu. -->
+  <meta charset="UTF-8" />
+
+  <!-- ── VIEWPORT ──────────────────────────────────────────
+       This is what makes the website work on phones.
+       Without it, mobile browsers would zoom out to show the
+       desktop version and everything would be tiny. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO: PAGE TITLE ───────────────────────────────────
+       This appears as the browser tab title AND as the blue
+       headline in Google search results.
+       BEST PRACTICE: Brand name | Service | Location
+       Keep under 60 characters. -->
+  <title>Lux Beauty by Kailey | Luxury Hair Color &amp; Balayage | Waipahu, Oʻahu</title>
+
+  <!-- ── SEO: META DESCRIPTION ─────────────────────────────
+       This appears as the grey text under the title in Google.
+       Doesn't directly affect ranking but affects click-through rate.
+       BEST PRACTICE: 150–160 characters. Include local keywords. -->
+  <meta name="description"
+    content="Lux Beauty by Kailey — luxury hair color, lived-in balayage, precision cuts, and restorative treatments in Waipahu, Oʻahu. Specializing in healthy hair, dimensional brunettes, and island-inspired beauty. Book at luxbeautybykailey.as.me." />
+
+  <!-- ── SEO: OPEN GRAPH (Social Media Previews) ───────────
+       When someone shares your link on Instagram, Facebook,
+       or iMessage, these tags control what the preview card looks like. -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Lux Beauty by Kailey — Waipahu, Oʻahu" />
+  <meta property="og:description" content="Luxury hair color, lived-in balayage, and restorative treatments in Waipahu, Oʻahu. Healthy hair is always in." />
+  <meta property="og:image"       content="images/hero.jpg" />
+  <meta property="og:url"         content="https://luxbeautybykailey.com" />
+
+  <!-- ── SEO: LOCAL BUSINESS SCHEMA ───────────────────────
+       This is structured data that tells Google exactly what
+       type of business this is, where it's located, and what
+       it does. It can appear as a "rich result" in search. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Lux Beauty by Kailey",
+    "description": "Luxury hair color, lived-in balayage, precision cuts, and restorative treatments in Waipahu, Oʻahu.",
+    "url": "https://luxbeautybykailey.com",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Waipahu",
+      "addressRegion": "HI",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "21.3869",
+      "longitude": "-158.0097"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "description": "By appointment only"
+    },
+    "priceRange": "$$–$$$",
+    "servesCuisine": "Hair Salon",
+    "hasMap": "https://maps.google.com/?q=Waipahu,Oahu,Hawaii",
+    "sameAs": [
+      "https://instagram.com/YOUR_INSTAGRAM_HANDLE",
+      "https://tiktok.com/@YOUR_TIKTOK_HANDLE"
+    ]
+  }
+  </script>
+
+  <!-- ── GOOGLE FONTS ───────────────────────────────────────
+       preconnect tells the browser to establish the connection
+       to Google's servers early, so fonts load faster. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ── STYLESHEETS ────────────────────────────────────────
+       CSS files are loaded in this specific order because
+       each file builds on the previous one:
+       tokens → reset → utilities → nav → sections -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/reset.css" />
+  <link rel="stylesheet" href="src/styles/utilities.css" />
+  <link rel="stylesheet" href="src/styles/nav.css" />
+  <link rel="stylesheet" href="src/styles/sections.css" />
+
+</head>
+
+<body>
+
+  <!-- ── ACCESSIBILITY: SKIP TO MAIN CONTENT ──────────────────
+       Keyboard users press Tab first and see this link,
+       which jumps directly to the main content, skipping the nav.
+       Visually hidden unless focused. Good accessibility practice. -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       NAVIGATION
+       ────────────────────────────────────────────────────────
+       ★ TO UPDATE BOOKING LINK:
+         Search this file for "luxbeautybykailey.as.me"
+         Replace all instances with the new URL.
+
+       ★ TO UPDATE SOCIAL LINKS (in footer):
+         Search for "YOUR_INSTAGRAM_HANDLE" and replace.
+       ════════════════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+
+    <!-- Logo -->
+    <a href="#top" class="nav-logo" aria-label="Lux Beauty by Kailey — home">
+      <span class="nav-logo-word">LUX</span>
+      <span class="nav-logo-tag">Beauty by Kailey</span>
+    </a>
+
+    <!-- Desktop navigation links -->
+    <ul class="nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#wellness">Wellness</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- ★ ACUITY BOOKING LINK ★ -->
+    <a href="https://luxbeautybykailey.as.me"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="nav-book"
+       aria-label="Book an appointment — opens Acuity Scheduling">
+      Book Appointment
+    </a>
+
+    <!-- Hamburger button (mobile only — hidden on desktop via CSS) -->
+    <button class="hamburger"
+            id="hamburger"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+  <!-- Mobile nav overlay -->
+  <div class="mob-nav"
+       id="mobNav"
+       role="dialog"
+       aria-label="Navigation menu"
+       aria-modal="true">
+    <button class="mob-close" id="mobClose" aria-label="Close navigation menu">✕</button>
+    <a href="#about"     class="mob-link">About</a>
+    <a href="#services"  class="mob-link">Services</a>
+    <a href="#portfolio" class="mob-link">Portfolio</a>
+    <a href="#wellness"  class="mob-link">Wellness</a>
+    <a href="#contact"   class="mob-link">Contact</a>
+    <!-- ★ ACUITY BOOKING LINK ★ -->
+    <a href="https://luxbeautybykailey.as.me"
+       target="_blank" rel="noopener noreferrer"
+       class="btn btn-dark" style="margin-top:14px">
+      Book Appointment
+    </a>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       MAIN CONTENT
+       aria-label tells screen readers this is the primary content
+       id="main-content" is the target for the skip link above
+       ════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+
+    <!-- ════════════════════════════════════════════════════
+         HERO SECTION
+         ────────────────────────────────────────────────────
+         ★ TO REPLACE HERO IMAGE:
+           1. Save photo as: public/images/hero.jpg
+           2. Delete the <div class="img-ph"> block
+           3. Uncomment the <img> tag below it
+
+         BEST HERO PHOTO: Back or profile view of brunette
+         or balayage hair. Golden hour light. Movement.
+         Warm tones. Faces optional.
+         ════════════════════════════════════════════════════ -->
+    <section class="hero" id="top" aria-label="Hero — Lux Beauty by Kailey">
+
+      <div class="hero-left">
+
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow reveal">Waipahu · Oʻahu · Hawaiʻi</span>
+        </div>
+
+        <!--
+          h1 is the most important heading on the page.
+          There should be EXACTLY ONE h1 per page.
+          Search engines use this to understand what the page is about.
+        -->
+        <h1 class="t-display hero-headline reveal reveal-delay-1">
+          Healthy,<br>
+          luminous hair<br>
+          designed to<br>
+          <em>elevate.</em>
+        </h1>
+
+        <p class="t-body hero-sub reveal reveal-delay-2">
+          Customized color, precision cutting, extensions, and restorative treatments inspired by effortless island luxury.
+        </p>
+
+        <div class="hero-ctas reveal reveal-delay-3">
+          <!-- ★ ACUITY BOOKING LINK ★ -->
+          <a href="https://luxbeautybykailey.as.me"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-dark">
+            Book Appointment
+          </a>
+          <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
+        </div>
+
+        <span class="hero-location-tag" aria-hidden="true">Oʻahu, Hawaiʻi</span>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-img">
+          <!--
+          ╔════════════════════════════════════════════════╗
+          ║  ADD YOUR HERO PHOTO                           ║
+          ║  Step 1: Save as public/images/hero.jpg        ║
+          ║  Step 2: Delete the <div class="img-ph"> below ║
+          ║  Step 3: Remove the <!-- and --> from the img  ║
+          ╚════════════════════════════════════════════════╝
+          -->
+          <!-- <img src="images/hero.jpg" alt="" aria-hidden="true" /> -->
+          <div class="img-ph"
+               style="background: linear-gradient(165deg,#C4A070 0%,#8A5C30 40%,#3C2010 100%); min-height:580px;">
+            📷 Replace with<br>images/hero.jpg
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         ABOUT SECTION
+         ────────────────────────────────────────────────────
+         ★ TO EDIT ABOUT TEXT:
+           Find the <p> tags below and update the text.
+
+         ★ TO REPLACE ABOUT IMAGES:
+           1. Save photos as about1.jpg, about2.jpg, about3.jpg
+           2. Delete each img-ph div
+           3. Uncomment the <img> tag above each placeholder
+         ════════════════════════════════════════════════════ -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+
+      <div class="about-text">
+        <span class="eyebrow reveal">About Lux</span>
+
+        <!--
+          h2 is the second-level heading. Used for section titles.
+          id="about-heading" connects to aria-labelledby above
+          for better screen reader navigation.
+        -->
+        <h2 class="t-heading reveal reveal-delay-1" id="about-heading">
+          Where luxury<br>meets <em>intention.</em>
+        </h2>
+
+        <!--
+          ★ EDIT YOUR ABOUT TEXT HERE ★
+          Update these paragraphs to tell Kailey's story.
+        -->
+        <p class="t-body reveal reveal-delay-2">
+          Kailey is a Hawaiʻi-based hair artist specializing in lived-in color,
+          precision cuts, and transformative treatments — from sun-kissed balayage
+          to bold creative color that turns heads.
+        </p>
+
+        <p class="t-body reveal reveal-delay-3">
+          Based in Waipahu, every appointment is a private, unhurried experience
+          designed to make you feel as good as you look leaving the chair.
+          Beautiful hair begins with healthy hair — and true luxury is the confidence
+          that comes from feeling like the best version of yourself.
+        </p>
+
+        <div class="reveal reveal-delay-4" style="margin-top: 8px;">
+          <a href="#services" class="text-link">Explore Services →</a>
+        </div>
+      </div>
+
+      <!-- Three about images -->
+      <div class="about-images" aria-hidden="true">
+        <div class="about-img-cell">
+          <!-- <img src="images/about1.jpg" alt="Kailey working on a client's hair" /> -->
+          <div class="img-ph" style="background:linear-gradient(175deg,#C4A882,#7A5A3A); min-height:400px;">
+            📷 images/about1.jpg
+          </div>
+        </div>
+        <div class="about-img-cell">
+          <!-- <img src="images/about2.jpg" alt="Luxury hair oil product detail" /> -->
+          <div class="img-ph" style="background:linear-gradient(175deg,#D4B896,#9E7050); min-height:400px;">
+            📷 images/about2.jpg
+          </div>
+        </div>
+        <div class="about-img-cell">
+          <!-- <img src="images/about3.jpg" alt="Creative color transformation from behind" /> -->
+          <div class="img-ph" style="background:linear-gradient(175deg,#B89878,#6B4830); min-height:400px;">
+            📷 images/about3.jpg
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         SERVICES SECTION
+         ────────────────────────────────────────────────────
+         ★ TO EDIT A SERVICE:
+           Find the service name in a <span class="svc-name">
+           Find the price in a <span class="svc-price">
+           Edit the text between the tags.
+
+         ★ TO ADD A NEW SERVICE:
+           Copy one complete <div class="svc-row"> block
+           and paste it inside the same column.
+
+         ★ TO REMOVE A SERVICE:
+           Delete the entire <div class="svc-row">...</div> block.
+         ════════════════════════════════════════════════════ -->
+    <section class="services" id="services" aria-labelledby="services-heading">
+
+      <div class="services-intro">
+        <span class="eyebrow reveal">Services</span>
+        <h2 class="t-heading reveal reveal-delay-1" id="services-heading">
+          Thoughtfully curated<br>services for <em>every goal.</em>
+        </h2>
+        <p class="t-body reveal reveal-delay-2">
+          Every appointment is personalized to your goals, lifestyle,
+          and long-term hair health.
+        </p>
+        <span class="services-pricing-note reveal reveal-delay-3">
+          Pricing reflects the base service. Additional product, lightener, or toner
+          may be recommended based on your hair goals and will be discussed
+          during your appointment.
+        </span>
+      </div>
+
+      <!-- Three-column service menu -->
+      <div class="services-grid" role="list">
+
+        <!-- ── COLUMN 1: HAIRCUTS + COLOR ───────── -->
+        <div class="svc-col reveal" role="listitem">
+
+          <div class="svc-cat" role="heading" aria-level="3">Haircuts</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Haircut</span>
+            </div>
+            <span class="svc-price">$60</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Tone</span>
+            </div>
+            <span class="svc-price">$75</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Hair Consultation</span>
+            </div>
+            <span class="svc-price">Complimentary</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Extension Consultation</span>
+            </div>
+            <span class="svc-price">30 min</span>
+          </div>
+
+          <div class="svc-cat svc-cat--mt" role="heading" aria-level="3">Color</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Balayage</span>
+              <span class="svc-note">Includes one bowl of bleach. Additional bowls of bleach and toner will be added at the end of service.</span>
+            </div>
+            <span class="svc-price">From $300</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Double Process Color</span>
+            </div>
+            <span class="svc-price">From $275</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Single Process Color</span>
+              <span class="svc-note">All-over permanent color, usually going darker.</span>
+            </div>
+            <span class="svc-price">From $140</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Grey Coverage Touch Up</span>
+            </div>
+            <span class="svc-price">From $100</span>
+          </div>
+
+        </div><!-- /column 1 -->
+
+        <!-- ── COLUMN 2: MORE COLOR ──────────────── -->
+        <div class="svc-col reveal reveal-delay-1" role="listitem">
+
+          <div class="svc-cat" role="heading" aria-level="3">Color, continued</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Highlights / Babylights</span>
+              <span class="svc-note">Custom lightening to add brightness and dimension. Service time varies based on hair density, length, and desired result.</span>
+            </div>
+            <span class="svc-price">From $300</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Half Highlights / Babylights</span>
+            </div>
+            <span class="svc-price">From $175</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Global Bleach Touch Up</span>
+              <span class="svc-note">Lightens and tones all new root growth to maintain a seamless all-over blonde.</span>
+            </div>
+            <span class="svc-price">From $275</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Creative Color</span>
+            </div>
+            <span class="svc-price">From $300</span>
+          </div>
+
+          <div class="svc-cat svc-cat--mt" role="heading" aria-level="3">Color + Cut</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Balayage + Haircut</span>
+              <span class="svc-note">Includes haircut. Additional bowls of lightener and toner will be added if necessary.</span>
+            </div>
+            <span class="svc-price">From $350</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Highlights / Babylights + Haircut</span>
+            </div>
+            <span class="svc-price">From $350</span>
+          </div>
+
+        </div><!-- /column 2 -->
+
+        <!-- ── COLUMN 3: TREATMENTS + STYLING ──── -->
+        <div class="svc-col reveal reveal-delay-2" role="listitem">
+
+          <div class="svc-cat" role="heading" aria-level="3">Treatments</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Brazilian Blowout / Inca Glow</span>
+            </div>
+            <span class="svc-price">From $250</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Deep Conditioning Treatment</span>
+            </div>
+            <span class="svc-price">$45</span>
+          </div>
+
+          <div class="svc-cat svc-cat--mt" role="heading" aria-level="3">Styling</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Blowout</span>
+            </div>
+            <span class="svc-price">$100</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Wash &amp; Style</span>
+            </div>
+            <span class="svc-price">$75</span>
+          </div>
+
+          <div class="svc-cat svc-cat--mt" role="heading" aria-level="3">Consultations</div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Hair Consultation</span>
+            </div>
+            <span class="svc-price">Complimentary</span>
+          </div>
+
+          <div class="svc-row">
+            <div class="svc-info">
+              <span class="svc-name">Extension Consultation</span>
+            </div>
+            <span class="svc-price">30 min</span>
+          </div>
+
+        </div><!-- /column 3 -->
+
+      </div><!-- /services-grid -->
+
+      <!-- Book CTA below services -->
+      <div class="services-cta reveal">
+        <!-- ★ ACUITY BOOKING LINK ★ -->
+        <a href="https://luxbeautybykailey.as.me"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-dark">
+          Book Your Appointment
+        </a>
+        <span class="services-cta-note">
+          All bookings are managed through Acuity Scheduling.
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         PORTFOLIO SECTION
+         ────────────────────────────────────────────────────
+         ★ TO ADD YOUR PORTFOLIO PHOTOS:
+           1. Save photos as photo1.jpg through photo6.jpg
+           2. Put them in the public/images/ folder
+           3. For each photo cell, delete the img-ph div
+              and uncomment the <img> tag above it.
+
+         PHOTO GUIDE (ideal subjects):
+           photo1 — Dimensional brunette balayage, back view
+           photo2 — Lived-in blonde or honey highlights
+           photo3 — Back view with movement/waves
+           photo4 — Creative/fantasy color
+           photo5 — Healthy gloss or shine close-up
+           photo6 — Transformation or extension set
+         ════════════════════════════════════════════════════ -->
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-heading">
+
+      <div class="portfolio-header">
+        <h2 class="eyebrow reveal" id="portfolio-heading">Portfolio</h2>
+        <a href="#portfolio" class="text-link reveal">View Full Gallery →</a>
+      </div>
+
+      <div class="port-grid reveal" role="list" aria-label="Portfolio gallery">
+
+        <div class="port-cell" role="listitem">
+          <!-- <img src="images/photo1.jpg" alt="Dimensional brunette balayage — rich honey tones through long waves" /> -->
+          <div class="img-ph" style="background:linear-gradient(160deg,#8B6B4A,#4A3020);min-height:280px;">📷 images/photo1.jpg</div>
+        </div>
+
+        <div class="port-cell" role="listitem">
+          <!-- <img src="images/photo2.jpg" alt="Lived-in blonde with sun-kissed dimension" /> -->
+          <div class="img-ph" style="background:linear-gradient(160deg,#C4A070,#8A6030);min-height:280px;">📷 images/photo2.jpg</div>
+        </div>
+
+        <div class="port-cell" role="listitem">
+          <!-- <img src="images/photo3.jpg" alt="Healthy hair with movement and effortless waves" /> -->
+          <div class="img-ph" style="background:linear-gradient(160deg,#9C7858,#5A3820);min-height:280px;">📷 images/photo3.jpg</div>
+        </div>
+
+        <div class="port-cell" role="listitem">
+          <!-- <img src="images/photo4.jpg" alt="Creative color — vibrant ethereal hues" /> -->
+          <div class="img-ph" style="background:linear-gradient(160deg,#7870A0,#403060);min-height:280px;">📷 images/photo4.jpg</div>
+        </div>
+
+        <div class="port-cell" role="listitem">
+          <!-- <img src="images/photo5.jpg" alt="Glossy healthy hair with luminous shine" /> -->
+          <div class="img-ph" style="background:linear-gradient(160deg,#B09070,#706050);min-height:280px;">📷 images/photo5.jpg</div>
+        </div>
+
+        <div class="port-cell" role="listitem">
+          <!-- <img src="images/photo6.jpg" alt="Hair transformation — before and after" /> -->
+          <div class="img-ph" style="background:linear-gradient(160deg,#906878,#503040);min-height:280px;">📷 images/photo6.jpg</div>
+        </div>
+
+      </div><!-- /port-grid -->
+
+      <!-- Category filter tabs -->
+      <div class="port-cats" role="list" aria-label="Portfolio categories">
+        <button class="port-cat active" data-category="brunettes" aria-pressed="true">Dimensional Brunettes</button>
+        <button class="port-cat" data-category="blonde"    aria-pressed="false">Lived-In Blonde</button>
+        <button class="port-cat" data-category="creative"  aria-pressed="false">Creative Color</button>
+        <button class="port-cat" data-category="extensions" aria-pressed="false">Extensions</button>
+        <button class="port-cat" data-category="wellness"  aria-pressed="false">Hair Wellness</button>
+      </div>
+
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         WELLNESS SECTION
+         ────────────────────────────────────────────────────
+         ★ TO REPLACE WELLNESS IMAGE:
+           1. Save as: public/images/wellness.jpg
+           2. Delete the img-ph div
+           3. Uncomment the <img> tag
+
+         BEST PHOTO: Scalp or hair texture close-up,
+         luxury hair oil product, or hands in hair.
+         ════════════════════════════════════════════════════ -->
+    <section class="wellness" id="wellness" aria-labelledby="wellness-heading">
+
+      <div class="wellness-img" aria-hidden="true">
+        <!-- <img src="images/wellness.jpg" alt="" /> -->
+        <div class="img-ph" style="background:linear-gradient(150deg,#D4B896 0%,#8A6040 60%,#4A3020 100%); min-height:420px;">
+          📷 images/wellness.jpg
+        </div>
+      </div>
+
+      <div class="wellness-body">
+        <span class="eyebrow reveal">Wellness First</span>
+
+        <h2 class="t-heading reveal reveal-delay-1" id="wellness-heading">
+          Healthy hair starts<br>at the <em>foundation.</em>
+        </h2>
+
+        <p class="t-body reveal reveal-delay-2">
+          We offer customized scalp treatments and solutions for hair loss and thinning.
+          Because healthy hair is always in.
+        </p>
+
+        <div class="reveal reveal-delay-3">
+          <a href="#services" class="text-link">Explore Wellness Services →</a>
+        </div>
+
+        <!-- Three wellness feature pillars -->
+        <div class="wellness-features">
+
+          <div class="w-feat reveal reveal-delay-1">
+            <div class="w-feat-icon" aria-hidden="true">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.15" viewBox="0 0 26 26">
+                <path d="M13 4C13 4 6 10 6 15a7 7 0 0014 0C20 10 13 4 13 4z"/>
+              </svg>
+            </div>
+            <span class="w-feat-name">Scalp Health</span>
+            <span class="w-feat-desc">Nourish the scalp to support growth</span>
+          </div>
+
+          <div class="w-feat reveal reveal-delay-2">
+            <div class="w-feat-icon" aria-hidden="true">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.15" viewBox="0 0 26 26">
+                <path d="M13 2Q7 7 7 13Q7 19 13 21Q19 19 19 13Q19 7 13 2z"/>
+                <path d="M9 11Q13 9 17 11" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="w-feat-name">Preventative Care</span>
+            <span class="w-feat-desc">Protect your hair for the future</span>
+          </div>
+
+          <div class="w-feat reveal reveal-delay-3">
+            <div class="w-feat-icon" aria-hidden="true">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.15" viewBox="0 0 26 26">
+                <circle cx="13" cy="13" r="4.5"/>
+                <path d="M13 2v2.5M13 21.5V24M2 13h2.5M21.5 13H24M5.5 5.5l1.8 1.8M18.7 18.7l1.8 1.8M20.5 5.5l-1.8 1.8M7.3 18.7l-1.8 1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="w-feat-name">Visible Results</span>
+            <span class="w-feat-desc">Stronger, fuller, healthier hair</span>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         TESTIMONIALS
+         ────────────────────────────────────────────────────
+         ★ TO EDIT A REVIEW:
+           Find the <p class="testi-text"> and update the text.
+           Find the <span class="testi-author"> and update the name.
+
+         ★ TO ADD A REVIEW:
+           Copy a full <div class="testi-card"> block
+           and paste it inside <div class="testi-track">.
+
+         Users can drag horizontally or use the ← → buttons.
+         ════════════════════════════════════════════════════ -->
+    <section class="testimonials" id="reviews" aria-labelledby="reviews-heading">
+
+      <div class="testi-header">
+        <h2 class="eyebrow" id="reviews-heading">Client Stories</h2>
+        <div class="testi-nav" role="group" aria-label="Scroll testimonials">
+          <button class="testi-btn" id="prevBtn" aria-label="Previous review">←</button>
+          <button class="testi-btn" id="nextBtn" aria-label="Next review">→</button>
+        </div>
+      </div>
+
+      <div class="testi-scroll" id="testiScroll" role="region" aria-label="Client testimonials" tabindex="0">
+        <div class="testi-track">
+
+          <!-- ── REVIEW 1 ── -->
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-text">
+              "I've been chasing that cute ABG balayage hair (proud Filipina here), but no one got it right till Lux. She gave me the most natural sun-kissed balayage and my hair feels softer and my scalp healthier after every single appointment. Lux is truly magic and she's got a return customer in me."
+            </p>
+            <footer><span class="testi-author">Kiana · Aiea, Oʻahu</span></footer>
+          </article>
+
+          <!-- ── REVIEW 2 ── -->
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-text">
+              "People always ask me who does my hair and I'm tired of gatekeeping haha. I get my island girl hair from Lux. She lets me try all the hair trends I want while strengthening my hair. Sometimes I bring in photos I think would look good on me and I'm wrong. Ooops! 😂 But she always calmly refines it into something I end up loving. The hair is always tea and the best tea is always spilled, if you know what I mean lol."
+            </p>
+            <footer><span class="testi-author">Tiffany · Waipahu, Oʻahu</span></footer>
+          </article>
+
+          <!-- ── REVIEW 3 ── -->
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-text">
+              "I wanted vibrant, ethereal mermaid-inspired hair but I was honestly worried about damaging it. Lux somehow made my dream color happen while keeping my hair soft, shiny, and healthy. I get compliments everywhere I go and people are always asking who did my hair. Officially joining the #HairTok community. 💙🧜‍♀️"
+            </p>
+            <footer><span class="testi-author">Kelsey · Kāneʻohe, Oʻahu</span></footer>
+          </article>
+
+          <!-- ── REVIEW 4 ── -->
+          <article class="testi-card">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-text">
+              "I came in just wanting a root touch up but I mentioned my hair had been shedding and Lux actually stopped and listened. She walked me through what she was using and why, and adjusted the whole service around keeping my scalp healthy. Not only did she cover my roots perfectly and have me leaving looking younger (cause Millennials gotta keep that young reputation going lol), but my hair was smoother than a baby's bottom 😂. She genuinely cares about more than just how your hair looks."
+            </p>
+            <footer><span class="testi-author">Lexie · ʻEwa Beach, Oʻahu</span></footer>
+          </article>
+
+        </div><!-- /testi-track -->
+      </div><!-- /testi-scroll -->
+
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         GOOGLE REVIEWS — FUTURE SECTION
+         ────────────────────────────────────────────────────
+         ★ WHEN READY TO ADD GOOGLE REVIEWS:
+           1. Set up Google Business Profile (free at business.google.com)
+           2. Get your embed code from the dashboard
+           3. Delete the <div class="reviews-embed-area"> block
+           4. Paste the Google embed code in its place
+         ════════════════════════════════════════════════════ -->
+    <section class="reviews-section" aria-labelledby="google-heading">
+      <span class="eyebrow reveal" style="display:block;margin-bottom:16px">Google Reviews</span>
+      <h2 class="t-heading reveal reveal-delay-1" id="google-heading">Hear from our community.</h2>
+
+      <div class="reviews-embed-area reveal reveal-delay-2">
+        <svg width="30" height="30" fill="none" stroke="#A8824A" stroke-width="1.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        <span class="t-caption">Google Reviews — coming soon</span>
+        <p>Once the Google Business profile is active, live reviews will appear here automatically. No redesign needed.</p>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════
+         FINAL CTA
+         ────────────────────────────────────────────────────
+         ★ TO REPLACE CTA IMAGE:
+           1. Save as: public/images/cta.jpg
+           2. Delete the img-ph div
+           3. Uncomment the <img> tag
+
+         BEST PHOTO: Beautiful finished hair result,
+         golden hour light, or hair texture close-up.
+         ════════════════════════════════════════════════════ -->
+    <section class="final-cta" aria-label="Book your appointment">
+
+      <div class="cta-body">
+        <span class="eyebrow reveal">Ready?</span>
+        <h2 class="t-heading reveal reveal-delay-1" style="color: var(--text-light);">
+          Ready for your<br><em>best hair?</em>
+        </h2>
+        <p class="t-body reveal reveal-delay-2" style="color:rgba(242,235,224,0.65); max-width:360px;">
+          Let's create your dream look. Book your appointment and experience the Lux difference.
+        </p>
+        <div class="reveal reveal-delay-3">
+          <!-- ★ ACUITY BOOKING LINK ★ -->
+          <a href="https://luxbeautybykailey.as.me"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-ghost">
+            Book Your Appointment
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-img" aria-hidden="true">
+        <!-- <img src="images/cta.jpg" alt="" /> -->
+        <div class="img-ph" style="background:linear-gradient(145deg,#C4A070 0%,#7A5030 55%,#3A2010 100%); min-height:400px;">
+          📷 images/cta.jpg
+        </div>
+      </div>
+
+    </section>
+
+  </main><!-- /main -->
+
+
+  <!-- ════════════════════════════════════════════════════
+       FOOTER & CONTACT
+       ────────────────────────────────────────────────────
+       ★ TO UPDATE SOCIAL LINKS:
+         Replace YOUR_INSTAGRAM_HANDLE, YOUR_TIKTOK_HANDLE,
+         YOUR_FACEBOOK_PAGE with real handles/usernames.
+
+       ★ TO UPDATE EMAIL:
+         Change the mailto: address.
+       ════════════════════════════════════════════════════ -->
+  <footer class="footer" id="contact" role="contentinfo">
+
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div>
+        <span class="footer-brand-name">LUX</span>
+        <span class="footer-brand-tag">Beauty by Kailey</span>
+        <div class="footer-book-wrap">
+          <!-- ★ ACUITY BOOKING LINK ★ -->
+          <a href="https://luxbeautybykailey.as.me"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-dark btn-sm">
+            Book Appointment
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <div class="footer-col-head">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#wellness">Wellness</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <div class="footer-col-head">Connect</div>
+        <ul class="footer-links">
+          <!--
+            ★ UPDATE THESE LINKS ★
+            Instagram: https://instagram.com/YOUR_HANDLE
+            TikTok:    https://tiktok.com/@YOUR_HANDLE
+            Facebook:  https://facebook.com/YOUR_PAGE
+            Email:     mailto:your@email.com
+          -->
+          <li>
+            <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Lux Beauty by Kailey on Instagram">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://tiktok.com/@YOUR_TIKTOK_HANDLE"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Lux Beauty by Kailey on TikTok">
+              TikTok
+            </a>
+          </li>
+          <li>
+            <a href="https://facebook.com/YOUR_FACEBOOK_PAGE"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Lux Beauty by Kailey on Facebook">
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a href="mailto:hello@luxbeautybykailey.com"
+               aria-label="Email Lux Beauty by Kailey">
+              Email
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Studio info -->
+      <div>
+        <div class="footer-col-head">Studio</div>
+        <address class="footer-studio" style="font-style:normal;">
+          Waipahu, Oʻahu<br>
+          By Appointment Only<br>
+          <br>
+          Mahalo ♡
+        </address>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Lux Beauty by Kailey. All rights reserved.</span>
+      <span class="footer-mahalo">Made with aloha in Hawaiʻi</span>
+    </div>
+
+  </footer>
+
+  <!-- Sticky mobile booking bar (visible only on mobile) -->
+  <a href="https://luxbeautybykailey.as.me"
+     target="_blank" rel="noopener noreferrer"
+     class="sticky-book"
+     aria-label="Book appointment — opens Acuity Scheduling">
+    Book Appointment
+  </a>
+
+  <!-- JavaScript — loaded at the END of the page intentionally.
+       Loading JS at the bottom means the HTML renders first,
+       so users see content faster. -->
+  <script src="src/components/main.js"></script>
+
+</body>
+</html>

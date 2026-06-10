@@ -1,0 +1,66 @@
+/* ═══════════════════════════════════════════════════════════════
+   LUX BEAUTY BY KAILEY — Browser Reset
+   ───────────────────────────────────────────────────────────────
+   WHAT IS THIS FILE?
+   Every browser (Chrome, Safari, Firefox) has its own default
+   styles — different margins, padding, font sizes. Without a reset,
+   the same page looks slightly different across browsers.
+
+   This file "zeroes out" those defaults so we start with a
+   clean, consistent foundation across every device and browser.
+
+   YOU SHOULD NEVER NEED TO EDIT THIS FILE.
+═══════════════════════════════════════════════════════════════ */
+
+/* Zero out margins and padding on everything.
+   box-sizing: border-box means padding is included IN the element's
+   width, not added on top — this prevents many layout headaches. */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scrolling when clicking nav links */
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%; /* Prevent iOS from auto-scaling text */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;       /* Sharper text on Mac/iOS */
+  -moz-osx-font-smoothing: grayscale;        /* Sharper text on Firefox/Mac */
+  overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* Images fill their container by default */
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Never squish or stretch — crop instead */
+}
+
+/* Remove default link underlines */
+a { text-decoration: none; color: inherit; }
+
+/* Remove list dots/numbers */
+ul, ol { list-style: none; }
+
+/* Buttons inherit font from body by default */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Make form elements inherit fonts */
+input, textarea, select {
+  font-family: inherit;
+}
